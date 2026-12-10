@@ -19,48 +19,48 @@ export function getStatusVisual(status: CaseStatus) {
     case 'Laporan diterima':
       return {
         tone: 'waiting',
-        containerClass: 'bg-[#F5C451]/20 text-[#684C04] border border-[#F5C451]/60',
-        dotColor: '#D99B16',
+        containerClass: 'bg-[#FEF3C7] text-[#684C04] border-2 border-[#20332D]/85',
+        barColor: '#F5C451',
         Icon: Clock,
-        shortLabel: 'Menunggu Tinjauan',
+        shortLabel: 'Menunggu',
       };
     case 'Sedang ditinjau admin':
       return {
         tone: 'waiting',
-        containerClass: 'bg-[#F5C451]/20 text-[#684C04] border border-[#F5C451]/60',
-        dotColor: '#D99B16',
+        containerClass: 'bg-[#FEF3C7] text-[#684C04] border-2 border-[#20332D]/85',
+        barColor: '#F5C451',
         Icon: Eye,
-        shortLabel: 'Sedang Ditinjau',
+        shortLabel: 'Ditinjau',
       };
     case 'Petugas telah ditugaskan':
       return {
         tone: 'process',
-        containerClass: 'bg-[#E6F4FA] text-[#0E5A7A] border border-[#BAE0F0]',
-        dotColor: '#0E7490',
+        containerClass: 'bg-[#E0F2FE] text-[#0C4A6E] border-2 border-[#20332D]/85',
+        barColor: '#38BDF8',
         Icon: UserCheck,
-        shortLabel: 'Petugas Ditugaskan',
+        shortLabel: 'Petugas Siap',
       };
     case 'Proses penanganan berlangsung':
       return {
         tone: 'process',
-        containerClass: 'bg-[#E9F7F0] text-[#0B6249] border border-[#15966B]/30',
-        dotColor: '#15966B',
+        containerClass: 'bg-[#EDE9FE] text-[#4C1D95] border-2 border-[#20332D]/85',
+        barColor: '#6D5DF6',
         Icon: ShieldCheck,
-        shortLabel: 'Dalam Penanganan',
+        shortLabel: 'Penanganan',
       };
     case 'Evaluasi dan tindak lanjut':
       return {
         tone: 'process',
-        containerClass: 'bg-[#E9F7F0] text-[#0B6249] border border-[#15966B]/30',
-        dotColor: '#0B6249',
+        containerClass: 'bg-[#E9F7F0] text-[#0B6249] border-2 border-[#20332D]/85',
+        barColor: '#15966B',
         Icon: ClipboardCheck,
-        shortLabel: 'Evaluasi Lanjut',
+        shortLabel: 'Evaluasi',
       };
     case 'Laporan selesai':
       return {
         tone: 'done',
-        containerClass: 'bg-[#15966B] text-white border border-[#15966B]',
-        dotColor: '#15966B',
+        containerClass: 'bg-[#15966B] text-white border-2 border-[#20332D]',
+        barColor: '#15966B',
         Icon: CheckCircle2,
         shortLabel: 'Selesai',
       };
@@ -76,7 +76,7 @@ export const StatusIndicator: React.FC<StatusIndicatorProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap shrink-0 ${visual.containerClass}`}
+      className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-bold whitespace-nowrap shrink-0 ${visual.containerClass}`}
     >
       <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>{compact ? visual.shortLabel : status}</span>

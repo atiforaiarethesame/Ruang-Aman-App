@@ -49,31 +49,29 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
   return (
     <div className="space-y-5">
       {/* Demo Role Switcher Card */}
-      <section className="rounded-[20px] border border-[#20332D]/10 bg-white p-5 sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl font-bold text-[#20332D]">
-              Profil & Pengaturan Mode Simulasi
-            </h1>
-            <p className="mt-1 text-xs sm:text-sm text-[#20332D]/75">
-              Berpindah antara tampilan Pelapor dan tampilan Admin Lembaga RUANG AMAN
-              untuk mencoba seluruh alur aplikasi.
-            </p>
-          </div>
+      <section className="rounded-[24px] border-2 border-[#20332D] bg-white p-5 sm:p-6">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold text-[#20332D]">
+            Profil & Pengaturan Mode Simulasi
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-[#20332D]/75">
+            Berpindah antara tampilan Pelapor dan tampilan Admin Lembaga RUANG AMAN
+            untuk mencoba seluruh alur aplikasi.
+          </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => onChangeRole('pelapor')}
-            className={`flex items-start gap-3.5 rounded-[16px] border p-4 text-left transition-colors cursor-pointer ${
+            className={`flex items-start gap-3.5 rounded-[18px] border-2 p-4 text-left transition-all cursor-pointer ${
               role === 'pelapor'
-                ? 'border-[#15966B] bg-[#E9F7F0]/60'
-                : 'border-[#20332D]/12 bg-white hover:bg-[#F5F7F6]'
+                ? 'border-[#20332D] bg-[#E9F7F0] shadow-[0_4px_0_#20332D]'
+                : 'border-[#20332D]/20 bg-white hover:bg-[#F5F7F6]'
             }`}
           >
             <span
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#20332D] ${
                 role === 'pelapor'
                   ? 'bg-[#15966B] text-white'
                   : 'bg-[#F5F7F6] text-[#20332D]/60'
@@ -82,7 +80,9 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
               <UserCircle2 className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-bold text-[#20332D]">Mode Pelapor</p>
+              <p className="font-display text-sm font-extrabold text-[#20332D]">
+                Mode Pelapor
+              </p>
               <p className="mt-0.5 text-xs leading-relaxed text-[#20332D]/75">
                 Untuk siswa SMP, siswa SMA, guru, atau warga sekolah yang membuat dan
                 memantau laporan bullying.
@@ -93,23 +93,23 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
           <button
             type="button"
             onClick={() => onChangeRole('admin')}
-            className={`flex items-start gap-3.5 rounded-[16px] border p-4 text-left transition-colors cursor-pointer ${
+            className={`flex items-start gap-3.5 rounded-[18px] border-2 p-4 text-left transition-all cursor-pointer ${
               role === 'admin'
-                ? 'border-[#0B6249] bg-[#E9F7F0]/60'
-                : 'border-[#20332D]/12 bg-white hover:bg-[#F5F7F6]'
+                ? 'border-[#20332D] bg-[#EDE9FE] shadow-[0_4px_0_#20332D]'
+                : 'border-[#20332D]/20 bg-white hover:bg-[#F5F7F6]'
             }`}
           >
             <span
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#20332D] ${
                 role === 'admin'
-                  ? 'bg-[#0B6249] text-white'
+                  ? 'bg-[#5B4CF5] text-white'
                   : 'bg-[#F5F7F6] text-[#20332D]/60'
               }`}
             >
               <UserCog className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-bold text-[#20332D]">
+              <p className="font-display text-sm font-extrabold text-[#20332D]">
                 Mode Admin / Petugas RUANG AMAN (Simulasi)
               </p>
               <p className="mt-0.5 text-xs leading-relaxed text-[#20332D]/75">
@@ -122,8 +122,8 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
       </section>
 
       {/* Reporter Profile Settings */}
-      <section className="rounded-[20px] border border-[#20332D]/10 bg-white p-5 sm:p-6">
-        <h2 className="text-base font-bold text-[#20332D]">
+      <section className="rounded-[24px] border-2 border-[#20332D] bg-white p-5 sm:p-6">
+        <h2 className="font-display text-lg font-extrabold text-[#20332D]">
           Preferensi Profil Pelapor (Simulasi)
         </h2>
         <p className="mt-1 text-xs sm:text-sm text-[#20332D]/70">
@@ -134,7 +134,7 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
           <div>
             <label
               htmlFor="profile-name"
-              className="block text-xs font-semibold text-[#20332D]/80"
+              className="block text-xs font-bold text-[#20332D]/85"
             >
               Nama Tampilan Simulasi
             </label>
@@ -143,14 +143,14 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3 text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] px-3 text-sm font-medium text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="profile-level"
-              className="block text-xs font-semibold text-[#20332D]/80"
+              className="block text-xs font-bold text-[#20332D]/85"
             >
               Jenjang / Peran
             </label>
@@ -158,7 +158,7 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
               id="profile-level"
               value={schoolLevel}
               onChange={(e) => setSchoolLevel(e.target.value as SchoolLevel)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3 text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] px-3 text-sm font-medium text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
             >
               <option value="SMP">Siswa SMP</option>
               <option value="SMA">Siswa SMA</option>
@@ -171,7 +171,7 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
           <div>
             <label
               htmlFor="profile-identity"
-              className="block text-xs font-semibold text-[#20332D]/80"
+              className="block text-xs font-bold text-[#20332D]/85"
             >
               Mode Identitas Bawaan
             </label>
@@ -181,7 +181,7 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
               onChange={(e) =>
                 setDefaultIdentityMode(e.target.value as IdentityMode)
               }
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3 text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] px-3 text-sm font-medium text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
             >
               <option value="samaran">Identitas Samaran (Prototipe)</option>
               <option value="terbuka">Tampilkan ke Petugas</option>
@@ -191,12 +191,12 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
           <div className="flex items-center gap-3 sm:col-span-3">
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#15966B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0B6249] cursor-pointer"
+              className="genz-pop-btn inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#15966B] px-5 py-2 text-xs font-bold text-white hover:bg-[#0B6249] cursor-pointer"
             >
               Simpan Preferensi
             </button>
             {savedToast && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#15966B]">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#15966B]">
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 Tersimpan di browser
               </span>
@@ -207,14 +207,16 @@ export const ProfileSafetyPage: React.FC<ProfileSafetyPageProps> = ({
 
       {/* Privacy & Governance Details */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-[18px] border border-[#20332D]/10 bg-white p-5 space-y-3">
+        <div className="rounded-[24px] border-2 border-[#20332D] bg-white p-5 space-y-3">
           <div className="flex items-center gap-2.5">
-            <Lock className="h-5 w-5 text-[#15966B]" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#20332D]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#20332D] bg-[#E9F7F0] text-[#0B6249]">
+              <Lock className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <h2 className="font-display text-base font-extrabold text-[#20332D]">
               Prinsip Privasi & Perlindungan Siswa
             </h2>
           </div>
-          <ul className="space-y-2 text-xs sm:text-sm leading-relaxed text-[#20332D]/80">
+          <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#20332D]/80">
             <li className="flex items-start gap-2">
               <ShieldCheck
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#15966B]"

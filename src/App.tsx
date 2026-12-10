@@ -259,7 +259,6 @@ export default function App() {
     showToast('Data simulasi demo dikembalikan ke kondisi awal.');
   };
 
-  // Desktop Sidebar Links
   const reporterSidebarLinks: {
     id: AppPage;
     label: string;
@@ -286,7 +285,6 @@ export default function App() {
   const activeLinks =
     role === 'admin' ? adminSidebarLinks : reporterSidebarLinks;
 
-  // Mobile Bottom Nav (5 items per specification: Home, Laporan, Pantau, Riwayat, Profil)
   const mobileBottomNav: {
     id: AppPage;
     label: string;
@@ -309,38 +307,38 @@ export default function App() {
         ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7F6] text-[#20332D] flex flex-col lg:flex-row">
+    <div className="genz-canvas-bg min-h-screen text-[#20332D] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[260px] lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-[#20332D]/10 lg:bg-white lg:p-5 lg:sticky lg:top-0 lg:h-screen">
+      <aside className="hidden lg:flex lg:w-[272px] lg:shrink-0 lg:flex-col lg:justify-between lg:border-r-2 lg:border-[#20332D] lg:bg-white lg:p-5 lg:sticky lg:top-0 lg:h-screen">
         <div>
           <button
             type="button"
             onClick={() => handleNavigate(role === 'admin' ? 'admin' : 'home')}
             className="flex w-full items-center gap-3 text-left cursor-pointer"
           >
-            <RuangAmanLogoMark size={38} />
+            <RuangAmanLogoMark size={40} />
             <div>
-              <p className="text-base font-bold tracking-tight text-[#0B6249] whitespace-nowrap">
+              <p className="font-display text-lg font-extrabold tracking-tight text-[#0B6249] whitespace-nowrap">
                 RUANG AMAN
               </p>
-              <p className="text-[11px] font-medium text-[#20332D]/65">
+              <p className="text-[11px] font-semibold text-[#20332D]/65">
                 Lembaga Perlindungan Siswa
               </p>
             </div>
           </button>
 
           {/* Role Mode Toggle inside Sidebar */}
-          <div className="mt-5 rounded-[14px] bg-[#F5F7F6] p-1.5">
-            <p className="px-2 pb-1 text-[11px] font-semibold text-[#20332D]/60">
+          <div className="mt-5 rounded-2xl border-2 border-[#20332D] bg-[#F5F7F6] p-1.5">
+            <p className="px-2 pb-1 text-[11px] font-bold text-[#20332D]/70">
               Mode Simulasi Peran
             </p>
-            <div className="grid grid-cols-2 gap-1">
+            <div className="grid grid-cols-2 gap-1.5">
               <button
                 type="button"
                 onClick={() => handleRoleSwitch('pelapor')}
-                className={`min-h-[36px] rounded-xl px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[36px] rounded-xl px-2.5 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                   role === 'pelapor'
-                    ? 'bg-[#15966B] text-white shadow-xs'
+                    ? 'border-2 border-[#20332D] bg-[#15966B] text-white'
                     : 'text-[#20332D]/75 hover:bg-white'
                 }`}
               >
@@ -349,9 +347,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleRoleSwitch('admin')}
-                className={`min-h-[36px] rounded-xl px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[36px] rounded-xl px-2.5 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                   role === 'admin'
-                    ? 'bg-[#0B6249] text-white shadow-xs'
+                    ? 'border-2 border-[#20332D] bg-[#5B4CF5] text-white'
                     : 'text-[#20332D]/75 hover:bg-white'
                 }`}
               >
@@ -360,7 +358,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav aria-label="Navigasi utama desktop" className="mt-5 space-y-1">
+          <nav aria-label="Navigasi utama desktop" className="mt-5 space-y-1.5">
             {activeLinks.map((item) => {
               const Icon = item.Icon;
               const isActive = activePage === item.id;
@@ -369,10 +367,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigate(item.id)}
-                  className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`flex min-h-[44px] w-full items-center gap-3 rounded-2xl px-3.5 text-sm transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-[#E9F7F0] font-semibold text-[#0B6249]'
-                      : 'text-[#20332D]/75 hover:bg-[#F5F7F6] hover:text-[#20332D]'
+                      ? 'border-2 border-[#20332D] bg-[#E9F7F0] font-extrabold text-[#0B6249] shadow-[0_3px_0_#20332D]'
+                      : 'border-2 border-transparent font-semibold text-[#20332D]/75 hover:bg-[#F5F7F6] hover:text-[#20332D]'
                   }`}
                 >
                   <Icon
@@ -388,66 +386,68 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-[#20332D]/10 pt-4">
+        <div className="space-y-3 border-t-2 border-[#20332D]/10 pt-4">
           {role === 'pelapor' && (
             <button
               type="button"
               onClick={() => handleNavigate('lapor')}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#EF5B5B] px-4 text-xs font-semibold text-white hover:bg-[#D94646] whitespace-nowrap cursor-pointer"
+              className="genz-pop-btn flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl bg-[#EF5B5B] px-4 text-xs font-bold text-white hover:bg-[#E04848] whitespace-nowrap cursor-pointer"
             >
               <FilePlus2 className="h-4 w-4" aria-hidden="true" />
               <span>Buat Laporan Baru</span>
             </button>
           )}
-          <div className="rounded-xl bg-[#F5F7F6] p-3 text-[11px] leading-relaxed text-[#20332D]/70">
-            <p className="font-semibold text-[#20332D]">Prototipe Simulasi</p>
+          <div className="rounded-2xl border border-[#20332D]/15 bg-[#FEF3C7]/65 p-3 text-[11px] leading-relaxed text-[#684C04]">
+            <p className="font-bold text-[#20332D]">Prototipe Simulasi</p>
             <p>Bukan layanan darurat. Data tersimpan lokal di browser.</p>
           </div>
         </div>
       </aside>
 
-      {/* Mobile Top Header (Compact <= 56px to respect 15% sticky cap) */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#20332D]/10 bg-[#15966B] px-4 text-white lg:hidden">
+      {/* Mobile Top Header */}
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b-2 border-[#20332D] bg-[#15966B] px-4 text-white lg:hidden">
         <button
           type="button"
           onClick={() => handleNavigate(role === 'admin' ? 'admin' : 'home')}
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <RuangAmanLogoMark size={28} />
-          <span className="text-sm font-bold tracking-tight">RUANG AMAN</span>
+          <RuangAmanLogoMark size={30} />
+          <span className="font-display text-base font-extrabold tracking-tight">
+            RUANG AMAN
+          </span>
         </button>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() =>
-              handleRoleSwitch(role === 'admin' ? 'pelapor' : 'admin')
-            }
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {role === 'admin' ? (
-              <>
-                <UserCog className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Simulasi Admin</span>
-              </>
-            ) : (
-              <>
-                <UserCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Mode Pelapor</span>
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() =>
+            handleRoleSwitch(role === 'admin' ? 'pelapor' : 'admin')
+          }
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border-2 border-[#20332D] bg-[#F5C451] px-3 py-1 text-xs font-bold text-[#20332D] hover:bg-[#EBB83D] whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          {role === 'admin' ? (
+            <>
+              <UserCog className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Simulasi Admin</span>
+            </>
+          ) : (
+            <>
+              <UserCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Mode Pelapor</span>
+            </>
+          )}
+        </button>
       </header>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Desktop Top Utility Bar */}
-        <div className="hidden lg:flex items-center justify-between border-b border-[#20332D]/10 bg-white px-8 py-3.5">
+        <div className="hidden lg:flex items-center justify-between border-b-2 border-[#20332D]/12 bg-white/85 backdrop-blur-md px-8 py-3.5">
           <div className="flex items-center gap-2 text-xs text-[#20332D]/70">
-            <span className="font-semibold text-[#0B6249]">RUANG AMAN</span>
+            <span className="font-display font-extrabold text-[#0B6249]">
+              RUANG AMAN
+            </span>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-[#20332D]">
+            <span className="font-bold text-[#20332D]">
               {activePage === 'home' && 'Beranda Pelapor'}
               {activePage === 'lapor' && 'Formulir Pelaporan'}
               {activePage === 'petugas' && 'Pilih Petugas Pendamping'}
@@ -461,7 +461,7 @@ export default function App() {
 
           <div className="flex items-center gap-3">
             {role === 'admin' ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5C451]/70 bg-[#FEF9E7] px-3 py-1.5 text-xs font-semibold text-[#684C04]">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#20332D] bg-[#FEF3C7] px-3 py-1.5 text-xs font-bold text-[#684C04]">
                 <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Mode Simulasi Admin</span>
               </span>
@@ -469,7 +469,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleNavigate('komunikasi')}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#15966B]/30 bg-[#E9F7F0] px-3.5 py-1.5 text-xs font-semibold text-[#0B6249] hover:bg-[#D9EFE4] whitespace-nowrap shrink-0 cursor-pointer"
+                className="genz-pop-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#E9F7F0] px-3.5 py-1.5 text-xs font-bold text-[#0B6249] hover:bg-[#D9EFE4] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <MessageSquareHeart className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Komunikasi Aman</span>
@@ -483,7 +483,7 @@ export default function App() {
           <div className="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <div
               role="status"
-              className="flex items-center gap-2.5 rounded-[14px] border border-[#15966B]/30 bg-[#E9F7F0] px-4 py-3 text-xs sm:text-sm font-medium text-[#0B6249]"
+              className="flex items-center gap-2.5 rounded-2xl border-2 border-[#20332D] bg-[#E9F7F0] px-4 py-3 text-xs sm:text-sm font-bold text-[#0B6249] shadow-[0_3px_0_#20332D]"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15966B]" aria-hidden="true" />
               <span>{toastMessage}</span>
@@ -566,10 +566,10 @@ export default function App() {
         </main>
       </div>
 
-      {/* Mobile Fixed Bottom Navigation Bar (5 evenly distributed destinations) */}
+      {/* Mobile Fixed Bottom Navigation Bar */}
       <nav
         aria-label="Navigasi bawah mobile"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#20332D]/10 bg-white/95 backdrop-blur-md pb-safe lg:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#20332D] bg-white/95 backdrop-blur-md pb-safe lg:hidden"
       >
         <div className="grid h-16 grid-cols-5 items-center">
           {mobileBottomNav.map((item) => {
@@ -588,12 +588,22 @@ export default function App() {
                       ? 'text-[#EF5B5B]'
                       : 'text-[#15966B]'
                     : isReportTab
-                      ? 'text-[#EF5B5B]/85'
+                      ? 'text-[#EF5B5B]/90'
                       : 'text-[#20332D]/60 hover:text-[#20332D]'
                 }`}
               >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <span
+                  className={`flex items-center justify-center rounded-xl px-2.5 py-0.5 ${
+                    isActive
+                      ? isReportTab
+                        ? 'bg-[#FFE4E6]'
+                        : 'bg-[#E9F7F0]'
+                      : ''
+                  }`}
+                >
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                </span>
+                <span className="text-[11px] font-bold tracking-tight whitespace-nowrap">
                   {item.label}
                 </span>
               </button>

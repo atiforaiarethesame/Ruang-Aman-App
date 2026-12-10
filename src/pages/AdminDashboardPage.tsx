@@ -11,6 +11,7 @@ import {
   ShieldAlert,
   UserCheck,
 } from 'lucide-react';
+import { CategoryStickerIcon } from '../components/Logo';
 import { StatusIndicator } from '../components/StatusIndicator';
 import { HANDLERS } from '../data/seedData';
 import {
@@ -101,7 +102,6 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     activeReport?.adminNote,
   ]);
 
-  // Metrics
   const totalCount = reports.length;
   const newCount = reports.filter((r) => r.status === 'Laporan diterima').length;
   const inProgressCount = reports.filter(
@@ -129,22 +129,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   return (
     <div className="space-y-5">
       {/* Simulation Banner for Admin */}
-      <section className="flex flex-col justify-between gap-3 rounded-[18px] border border-[#F5C451]/70 bg-[#FEF9E7] p-4 sm:flex-row sm:items-center sm:px-5">
+      <section className="flex flex-col justify-between gap-3 rounded-[22px] border-2 border-[#20332D] bg-[#FEF3C7] p-4 sm:flex-row sm:items-center sm:px-5">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5C451]/40 text-[#684C04]">
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-[#20332D] bg-[#F5C451] text-[#20332D]">
             <ShieldAlert className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-sm font-bold text-[#684C04] sm:text-base">
-                Mode Simulasi Admin / Petugas Lembaga RUANG AMAN
-              </h1>
-            </div>
-            <p className="mt-0.5 text-xs text-[#684C04]/85">
+            <h1 className="font-display text-base font-extrabold text-[#20332D] sm:text-lg">
+              Mode Simulasi Admin / Petugas Lembaga RUANG AMAN
+            </h1>
+            <p className="mt-0.5 text-xs text-[#684C04]">
               Tampilan pengelola independen RUANG AMAN (bukan pihak sekolah). Perubahan
-              penugasan, status, dan balasan komunikasi langsung tersimpan ke{' '}
-              <span className="font-mono-tabular">localStorage</span> dan tampil di mode
-              Pelapor.
+              penugasan, status, dan balasan pesan tersimpan otomatis ke{' '}
+              <span className="font-mono-tabular">localStorage</span>.
             </p>
           </div>
         </div>
@@ -152,7 +149,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         <button
           type="button"
           onClick={() => setConfirmResetOpen(true)}
-          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#20332D]/15 bg-white px-4 py-2 text-xs font-semibold text-[#20332D] hover:bg-[#F5F7F6] whitespace-nowrap shrink-0 cursor-pointer"
+          className="genz-pop-btn inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#20332D] hover:bg-[#FFE4E6] whitespace-nowrap shrink-0 cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Reset Data Demo</span>
@@ -160,43 +157,45 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       </section>
 
       {/* Admin Metrics Strip */}
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-[16px] border border-[#20332D]/10 bg-white p-4">
-          <p className="text-xs font-medium text-[#20332D]/65">Total Laporan</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#20332D] tabular-nums sm:text-3xl">
+      <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <div className="rounded-[20px] border-2 border-[#20332D] bg-white p-4">
+          <p className="text-xs font-bold text-[#20332D]/65">Total Laporan</p>
+          <p className="font-display mt-1.5 text-3xl font-extrabold text-[#20332D] tabular-nums">
             {totalCount}
           </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#F5C451]/60 bg-[#FEF9E7] p-4">
-          <p className="text-xs font-medium text-[#684C04]">Laporan Baru</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#684C04] tabular-nums sm:text-3xl">
+        <div className="rounded-[20px] border-2 border-[#20332D] bg-[#FEF3C7] p-4">
+          <p className="text-xs font-bold text-[#684C04]">Laporan Baru</p>
+          <p className="font-display mt-1.5 text-3xl font-extrabold text-[#684C04] tabular-nums">
             {newCount}
           </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#15966B]/25 bg-[#E9F7F0] p-4">
-          <p className="text-xs font-medium text-[#0B6249]">Sedang Ditangani</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#0B6249] tabular-nums sm:text-3xl">
+        <div className="rounded-[20px] border-2 border-[#20332D] bg-[#EDE9FE] p-4">
+          <p className="text-xs font-bold text-[#4C1D95]">Sedang Ditangani</p>
+          <p className="font-display mt-1.5 text-3xl font-extrabold text-[#4C1D95] tabular-nums">
             {inProgressCount}
           </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#20332D]/10 bg-white p-4">
-          <p className="text-xs font-medium text-[#20332D]/65">Laporan Selesai</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#15966B] tabular-nums sm:text-3xl">
+        <div className="rounded-[20px] border-2 border-[#20332D] bg-[#E9F7F0] p-4">
+          <p className="text-xs font-bold text-[#0B6249]">Laporan Selesai</p>
+          <p className="font-display mt-1.5 text-3xl font-extrabold text-[#0B6249] tabular-nums">
             {completedCount}
           </p>
         </div>
       </section>
 
-      {/* Main Split Workspace: Incoming List + Detail Controls */}
+      {/* Main Split Workspace */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left: Incoming Reports Queue */}
-        <div className="rounded-[18px] border border-[#20332D]/10 bg-white p-4 lg:col-span-5">
+        <div className="rounded-[22px] border-2 border-[#20332D] bg-white p-4 lg:col-span-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-[#20332D]">Daftar Laporan Masuk</h2>
-            <span className="text-xs font-medium text-[#20332D]/60 tabular-nums">
+            <h2 className="font-display text-lg font-extrabold text-[#20332D]">
+              Daftar Laporan Masuk
+            </h2>
+            <span className="rounded-lg border border-[#20332D]/20 bg-[#F5F7F6] px-2.5 py-0.5 text-xs font-bold text-[#20332D] tabular-nums">
               {filteredReports.length} kasus
             </span>
           </div>
@@ -204,7 +203,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <div className="mt-3 space-y-2.5">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#20332D]/45"
+                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#20332D]/50"
                 aria-hidden="true"
               />
               <input
@@ -213,7 +212,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nomor atau kategori..."
                 aria-label="Cari laporan masuk"
-                className="min-h-[42px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] py-2 pl-9 pr-3 text-xs sm:text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+                className="min-h-[42px] w-full rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] py-2 pl-9 pr-3 text-xs sm:text-sm text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -223,7 +222,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 setStatusFilter(e.target.value as 'Semua' | CaseStatus)
               }
               aria-label="Filter status laporan masuk"
-              className="min-h-[42px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3 text-xs sm:text-sm font-medium text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+              className="min-h-[42px] w-full rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] px-3 text-xs sm:text-sm font-semibold text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
             >
               <option value="Semua">Semua Status</option>
               {CASE_STATUS_ORDER.map((s) => (
@@ -247,23 +246,23 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     key={rep.id}
                     type="button"
                     onClick={() => onSelectReportId(rep.id)}
-                    className={`flex w-full flex-col gap-2 rounded-[14px] border p-3.5 text-left transition-colors cursor-pointer ${
+                    className={`flex w-full flex-col gap-2 rounded-2xl border-2 p-3.5 text-left transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#15966B] bg-[#E9F7F0]/55'
-                        : 'border-[#20332D]/10 bg-white hover:bg-[#F5F7F6]'
+                        ? 'border-[#20332D] bg-[#E9F7F0] shadow-[0_3px_0_#20332D]'
+                        : 'border-[#20332D]/15 bg-white hover:bg-[#F5F7F6]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono-tabular text-xs font-bold text-[#20332D]">
                         {rep.id}
                       </span>
-                      <span className="text-[11px] text-[#20332D]/60 tabular-nums">
+                      <span className="text-[11px] font-medium text-[#20332D]/60 tabular-nums">
                         {formatIndonesianDate(rep.createdAt)}
                       </span>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#B91C1C]">
+                      <span className="text-xs font-extrabold text-[#B91C1C]">
                         {rep.category}
                       </span>
                       <StatusIndicator status={rep.status} compact />
@@ -282,28 +281,30 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         {/* Right: Report Detail & Action Console */}
         <div className="space-y-4 lg:col-span-7">
           {!activeReport ? (
-            <div className="rounded-[18px] border border-[#20332D]/10 bg-white p-8 text-center text-sm text-[#20332D]/70">
+            <div className="rounded-[22px] border-2 border-[#20332D] bg-white p-8 text-center text-sm text-[#20332D]/70">
               Pilih salah satu laporan di sebelah kiri untuk meninjau dan mengelola
               penanganannya.
             </div>
           ) : (
             <>
-              {/* Case Details & Review */}
-              <section className="rounded-[18px] border border-[#20332D]/10 bg-white p-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#20332D]/10 pb-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#20332D]/65">
-                      <span className="font-mono-tabular font-bold text-[#15966B]">
-                        {activeReport.id}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{activeReport.schoolLevel}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{activeReport.reporterLabel}</span>
+              <section className="rounded-[22px] border-2 border-[#20332D] bg-white p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[#20332D]/12 pb-4">
+                  <div className="flex items-center gap-3">
+                    <CategoryStickerIcon category={activeReport.category} />
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#20332D]/65">
+                        <span className="font-mono-tabular font-bold text-[#15966B]">
+                          {activeReport.id}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{activeReport.schoolLevel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{activeReport.reporterLabel}</span>
+                      </div>
+                      <h2 className="font-display mt-0.5 text-lg font-extrabold text-[#20332D]">
+                        {activeReport.category}
+                      </h2>
                     </div>
-                    <h2 className="mt-1 text-lg font-bold text-[#20332D]">
-                      {activeReport.category}
-                    </h2>
                   </div>
 
                   <StatusIndicator status={activeReport.status} />
@@ -311,14 +312,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                 {/* Chronology & Metadata */}
                 <div className="mt-4 space-y-3 text-sm">
-                  <div className="rounded-[14px] bg-[#F5F7F6] p-4">
-                    <p className="text-xs font-semibold text-[#20332D]/60">
+                  <div className="rounded-2xl border border-[#20332D]/15 bg-[#F5F7F6] p-4">
+                    <p className="text-xs font-bold text-[#20332D]/65">
                       Kronologi Kejadian
                     </p>
                     <p className="mt-1.5 leading-relaxed text-[#20332D]">
                       {activeReport.chronology}
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#20332D]/10 pt-2.5 text-xs text-[#20332D]/70">
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#20332D]/10 pt-2.5 text-xs text-[#20332D]/75">
                       <span>
                         <strong>Lokasi:</strong> {activeReport.location}
                       </span>
@@ -331,7 +332,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       </span>
                     </div>
                     {activeReport.supportingInfo && (
-                      <p className="mt-2 text-xs text-[#20332D]/75">
+                      <p className="mt-2 text-xs text-[#20332D]/80">
                         <strong>Informasi Pendukung:</strong>{' '}
                         {activeReport.supportingInfo}
                       </p>
@@ -339,12 +340,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {/* Reporter Handler Preference Box */}
-                  <div className="flex flex-col justify-between gap-3 rounded-[14px] border border-[#15966B]/25 bg-[#E9F7F0]/55 p-4 sm:flex-row sm:items-center">
+                  <div className="flex flex-col justify-between gap-3 rounded-2xl border-2 border-[#20332D] bg-[#E9F7F0] p-4 sm:flex-row sm:items-center">
                     <div>
-                      <p className="text-xs font-semibold text-[#0B6249]">
+                      <p className="text-xs font-bold text-[#0B6249]">
                         Preferensi Petugas dari Pelapor
                       </p>
-                      <p className="mt-0.5 text-sm font-bold text-[#20332D]">
+                      <p className="mt-0.5 text-sm font-extrabold text-[#20332D]">
                         {preferredHandler
                           ? `${preferredHandler.name} (${preferredHandler.expertise})`
                           : 'Pelapor belum memilih preferensi petugas'}
@@ -355,7 +356,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onAcceptReview(activeReport.id)}
-                        className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#F5C451] px-4 py-2 text-xs font-bold text-[#20332D] hover:bg-[#EAC041] whitespace-nowrap shrink-0 cursor-pointer"
+                        className="genz-pop-btn inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#F5C451] px-4 py-2 text-xs font-bold text-[#20332D] hover:bg-[#EBB83D] whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Eye className="h-4 w-4" aria-hidden="true" />
                         <span>Terima dan Tinjau</span>
@@ -365,12 +366,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 </div>
 
                 {/* Admin Assignment & Status Controls */}
-                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#20332D]/10 pt-5 sm:grid-cols-2">
-                  {/* Assign Handler */}
-                  <div className="space-y-2.5 rounded-[14px] border border-[#20332D]/10 p-4">
+                <div className="mt-5 grid grid-cols-1 gap-4 border-t-2 border-[#20332D]/12 pt-5 sm:grid-cols-2">
+                  <div className="space-y-2.5 rounded-2xl border-2 border-[#20332D]/15 bg-[#F5F7F6] p-4">
                     <label
                       htmlFor="admin-assign-handler"
-                      className="flex items-center gap-1.5 text-xs font-bold text-[#20332D]"
+                      className="flex items-center gap-1.5 text-xs font-extrabold text-[#20332D]"
                     >
                       <UserCheck className="h-4 w-4 text-[#15966B]" aria-hidden="true" />
                       <span>Tetapkan Petugas RUANG AMAN</span>
@@ -379,7 +379,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       id="admin-assign-handler"
                       value={draftHandlerId}
                       onChange={(e) => setDraftHandlerId(e.target.value)}
-                      className="min-h-[44px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3 text-xs sm:text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border-2 border-[#20332D]/20 bg-white px-3 text-xs sm:text-sm font-medium text-[#20332D] focus:border-[#20332D] focus:outline-none"
                     >
                       {HANDLERS.map((h) => (
                         <option key={h.id} value={h.id}>
@@ -392,27 +392,26 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       onClick={() =>
                         onAssignHandler(activeReport.id, draftHandlerId, draftNote)
                       }
-                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#15966B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B6249] cursor-pointer"
+                      className="genz-pop-btn inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#15966B] px-4 py-2 text-xs font-bold text-white hover:bg-[#0B6249] cursor-pointer"
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>Konfirmasi Penugasan</span>
                     </button>
                   </div>
 
-                  {/* Update Status */}
-                  <div className="space-y-2.5 rounded-[14px] border border-[#20332D]/10 p-4">
+                  <div className="space-y-2.5 rounded-2xl border-2 border-[#20332D]/15 bg-[#F5F7F6] p-4">
                     <label
                       htmlFor="admin-update-status"
-                      className="flex items-center gap-1.5 text-xs font-bold text-[#20332D]"
+                      className="flex items-center gap-1.5 text-xs font-extrabold text-[#20332D]"
                     >
-                      <Building2 className="h-4 w-4 text-[#0B6249]" aria-hidden="true" />
+                      <Building2 className="h-4 w-4 text-[#5B4CF5]" aria-hidden="true" />
                       <span>Perbarui Status Penanganan</span>
                     </label>
                     <select
                       id="admin-update-status"
                       value={draftStatus}
                       onChange={(e) => setDraftStatus(e.target.value as CaseStatus)}
-                      className="min-h-[44px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3 text-xs sm:text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border-2 border-[#20332D]/20 bg-white px-3 text-xs sm:text-sm font-medium text-[#20332D] focus:border-[#20332D] focus:outline-none"
                     >
                       {CASE_STATUS_ORDER.map((s) => (
                         <option key={s} value={s}>
@@ -425,7 +424,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       onClick={() =>
                         onUpdateStatus(activeReport.id, draftStatus, draftNote)
                       }
-                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B6249] px-4 py-2 text-xs font-semibold text-white hover:bg-[#084B37] cursor-pointer"
+                      className="genz-pop-btn inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#5B4CF5] px-4 py-2 text-xs font-bold text-white hover:bg-[#493BD8] cursor-pointer"
                     >
                       <span>Simpan Pembaruan Status</span>
                     </button>
@@ -436,7 +435,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 <div className="mt-4">
                   <label
                     htmlFor="admin-note-input"
-                    className="block text-xs font-semibold text-[#20332D]/75"
+                    className="block text-xs font-bold text-[#20332D]/80"
                   >
                     Catatan Penanganan untuk Pelapor (Opsional)
                   </label>
@@ -446,29 +445,29 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     value={draftNote}
                     onChange={(e) => setDraftNote(e.target.value)}
                     placeholder="Contoh: Petugas telah disesuaikan dengan bidang keahlian konseling..."
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3.5 text-xs sm:text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] px-3.5 text-xs sm:text-sm text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
                   />
                 </div>
               </section>
 
               {/* Admin Safe Communication Reply Panel */}
-              <section className="rounded-[18px] border border-[#20332D]/10 bg-white p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#20332D]/10 pb-3">
+              <section className="rounded-[22px] border-2 border-[#20332D] bg-white p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#20332D]/12 pb-3">
                   <div className="flex items-center gap-2">
                     <MessageSquareHeart
                       className="h-4 w-4 text-[#15966B]"
                       aria-hidden="true"
                     />
-                    <h3 className="text-sm font-bold text-[#20332D]">
+                    <h3 className="font-display text-sm font-extrabold text-[#20332D]">
                       Komunikasi Aman · {activeReport.id}
                     </h3>
                   </div>
-                  <span className="text-[11px] font-medium text-[#684C04]">
-                    Simulasi Tanggapan Petugas ({assignedHandler?.name || 'Admin RUANG AMAN'})
+                  <span className="text-[11px] font-bold text-[#684C04]">
+                    Simulasi Tanggapan ({assignedHandler?.name || 'Admin RUANG AMAN'})
                   </span>
                 </div>
 
-                <div className="mt-3 max-h-[260px] space-y-2.5 overflow-y-auto rounded-[14px] bg-[#F5F7F6] p-3.5">
+                <div className="mt-3 max-h-[260px] space-y-2.5 overflow-y-auto rounded-2xl border border-[#20332D]/15 bg-[#F5F7F6] p-3.5">
                   {activeReport.messages.length === 0 ? (
                     <p className="py-4 text-center text-xs text-[#20332D]/60">
                       Belum ada pesan pada laporan ini. Kirim pesan sapaan atau tanggapan
@@ -484,17 +483,17 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             isOfficer ? 'items-end' : 'items-start'
                           }`}
                         >
-                          <span className="mb-0.5 px-1 text-[11px] text-[#20332D]/60">
+                          <span className="mb-0.5 px-1 text-[11px] font-medium text-[#20332D]/65">
                             {msg.senderName} ·{' '}
                             <span className="tabular-nums">
                               {formatShortTime(msg.timestamp)}
                             </span>
                           </span>
                           <div
-                            className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-xs sm:text-sm leading-relaxed ${
+                            className={`max-w-[85%] rounded-2xl border-2 border-[#20332D] px-3.5 py-2 text-xs sm:text-sm leading-relaxed ${
                               isOfficer
                                 ? 'bg-[#0B6249] text-white'
-                                : 'border border-[#20332D]/10 bg-white text-[#20332D]'
+                                : 'bg-white text-[#20332D]'
                             }`}
                           >
                             {msg.text}
@@ -512,19 +511,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder="Tulis tanggapan petugas untuk pelapor..."
                     aria-label="Balas pesan pelapor sebagai petugas"
-                    className="min-h-[44px] flex-1 rounded-xl border border-[#20332D]/15 bg-[#F5F7F6] px-3.5 text-sm text-[#20332D] focus:border-[#15966B] focus:bg-white focus:outline-none"
+                    className="min-h-[44px] flex-1 rounded-xl border-2 border-[#20332D]/20 bg-[#F5F7F6] px-3.5 text-sm text-[#20332D] focus:border-[#20332D] focus:bg-white focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={!replyText.trim()}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#15966B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B6249] disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="genz-pop-btn inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#15966B] px-4 py-2 text-xs font-bold text-white hover:bg-[#0B6249] disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>Kirim Tanggapan</span>
                   </button>
                 </form>
 
-                <p className="mt-2 text-[11px] text-[#20332D]/55 tabular-nums">
+                <p className="mt-2 text-[11px] font-medium text-[#20332D]/55 tabular-nums">
                   Pembaruan terakhir: {formatIndonesianDateTime(activeReport.updatedAt)}
                 </p>
               </section>
@@ -536,20 +535,20 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       {/* Reset Demo Confirmation Dialog */}
       {confirmResetOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#20332D]/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#20332D]/55 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-dialog-title"
         >
-          <div className="w-full max-w-md rounded-[20px] bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-[24px] border-2 border-[#20332D] bg-white p-6 shadow-xl">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#EF5B5B]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-[#20332D] bg-[#FFE4E6] text-[#EF5B5B]">
                 <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
                 <h2
                   id="reset-dialog-title"
-                  className="text-base font-bold text-[#20332D]"
+                  className="font-display text-base font-extrabold text-[#20332D]"
                 >
                   Reset Data Demo ke Kondisi Awal?
                 </h2>
@@ -561,11 +560,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               </div>
             </div>
 
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-5 flex justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setConfirmResetOpen(false)}
-                className="min-h-[42px] rounded-xl border border-[#20332D]/15 bg-white px-4 py-2 text-xs font-semibold text-[#20332D] hover:bg-[#F5F7F6] cursor-pointer"
+                className="min-h-[42px] rounded-xl border-2 border-[#20332D] bg-white px-4 py-2 text-xs font-bold text-[#20332D] hover:bg-[#F5F7F6] cursor-pointer"
               >
                 Batal
               </button>
@@ -575,7 +574,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   onResetDemoData();
                   setConfirmResetOpen(false);
                 }}
-                className="min-h-[42px] rounded-xl bg-[#EF5B5B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D94646] cursor-pointer"
+                className="genz-pop-btn min-h-[42px] rounded-xl bg-[#EF5B5B] px-4 py-2 text-xs font-bold text-white hover:bg-[#E04848] cursor-pointer"
               >
                 Ya, Reset Data Demo
               </button>

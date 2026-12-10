@@ -9,12 +9,19 @@
     --color-amber: #F5C451;
     --color-navy: #20332D;
     --color-soft-gray: #F5F7F6;
+    --color-lavender: #6D5DF6;
+    --color-soft-lavender: #EFEAFE;
+    --color-sky: #0EA5E9;
   }
 
   html {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #20332D;
     background-color: #F5F7F6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   }
 
   .font-mono-tabular {
@@ -25,6 +32,37 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Soft Gen Z ambient pastel backdrop for calm emotional atmosphere */
+.genz-canvas-bg {
+  background-color: #F5F7F6;
+  background-image:
+    radial-gradient(at 8% 4%, rgba(233, 247, 240, 0.95) 0px, transparent 48%),
+    radial-gradient(at 92% 8%, rgba(239, 234, 254, 0.72) 0px, transparent 42%),
+    radial-gradient(at 85% 92%, rgba(254, 243, 199, 0.55) 0px, transparent 45%);
+}
+
+/* Crisp tactile Gen Z card & button elevation */
+.genz-card {
+  border: 1.5px solid rgba(32, 51, 45, 0.12);
+  box-shadow: 0 6px 24px -8px rgba(32, 51, 45, 0.08);
+}
+
+.genz-pop-btn {
+  border: 2px solid #20332D;
+  box-shadow: 0 4px 0 #20332D;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.genz-pop-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #20332D;
+}
+
+.genz-pop-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #20332D;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -38,7 +76,6 @@
   }
 }
 
-/* Safe area padding for mobile bottom bar */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
